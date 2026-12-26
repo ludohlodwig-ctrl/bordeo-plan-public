@@ -45,7 +45,7 @@ class Serveur(unittest.TestCase):
     def test_page_et_csp(self):
         code, corps, h = self.req("GET", "/")
         self.assertEqual(code, 200)
-        self.assertIn(b"Ostal Plan", corps)
+        self.assertIn("Bordéo Plan".encode(), corps)
         self.assertIn("script-src 'self'", h["Content-Security-Policy"])
         self.assertEqual(self.req("GET", "/app.js")[0], 200)
         self.assertEqual(self.req("GET", "/vendor/three.module.min.js")[0], 200)

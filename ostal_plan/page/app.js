@@ -529,7 +529,7 @@ function rendre() {
                         + (liaison && (liaisonSwitch().commande || []).includes(s.id) ? " sel" : ""),
                         transform: `translate(${s.x},${s.y})`, "data-type": "symbole", "data-id": s.id }, C.symboles);
     const t = el("title", {}, g);
-    t.textContent = (cat.nom || s.genre) + (s.circuit ? ` – circuit « ${s.circuit} »` : "") + (s.a_placer ? " (à placer, venu d'Ostal Tableau)" : "");
+    t.textContent = (cat.nom || s.genre) + (s.circuit ? ` – circuit « ${s.circuit} »` : "") + (s.a_placer ? " (à placer, venu de Bordéo Tableau)" : "");
     dessiner(g, s.genre, cat.famille);
     if (s.circuit) { const c = el("text", { x: 0, y: -0.17, class: "sym-circuit" }, g); c.textContent = s.circuit; }
   }
@@ -1216,7 +1216,7 @@ function rendreProprietes() {
     h(cat.nom || s.genre);
     if (s.a_placer) {
       const p = document.createElement("p");
-      p.textContent = `Venu d'Ostal Tableau${s.piece_attendue ? ` (pièce « ${s.piece_attendue} »)` : ""} : fais-le glisser à sa place.`;
+      p.textContent = `Venu de Bordéo Tableau${s.piece_attendue ? ` (pièce « ${s.piece_attendue} »)` : ""} : fais-le glisser à sa place.`;
       z.appendChild(p);
     }
     const memes = CAT.filter((c) => c.famille === cat.famille);
@@ -1236,7 +1236,7 @@ function rendreProprietes() {
       const info = document.createElement("p"); info.className = "vide";
       info.textContent = "Les circuits de ce niveau partent de ce tableau (sauf l'extérieur) : longueurs plus courtes. "
         + "Posé dans un bâtiment séparé (garage, atelier), il dessert seulement ce bâtiment, tous ses circuits compris. "
-        + "Ostal Tableau le reçoit comme tableau divisionnaire, alimenté depuis le tableau principal.";
+        + "Bordéo Tableau le reçoit comme tableau divisionnaire, alimenté depuis le tableau principal.";
       z.appendChild(info);
     }
     if (s.genre === "cuve_pluie") {
@@ -1341,7 +1341,7 @@ function rendreProprietes() {
     const c = plan.cables.find((x) => x.id === sel.id); if (!c) return;
     h("Câble");
     const info = document.createElement("p");
-    info.textContent = `Chemin dessiné : ${fmt(longueurChemin(c.points), 2)} m (montée depuis le tableau et descente vers l'appareil ajoutées lors de l'échange avec Ostal Tableau).`;
+    info.textContent = `Chemin dessiné : ${fmt(longueurChemin(c.points), 2)} m (montée depuis le tableau et descente vers l'appareil ajoutées lors de l'échange avec Bordéo Tableau).`;
     z.appendChild(info);
     const circuits = [...new Set(plan.symboles.map((x) => (x.circuit || "").trim()).filter(Boolean))];
     const appareils = plan.symboles.filter((x) => (PAR_GENRE[x.genre] || {}).famille === "elec" && !x.circuit);
@@ -2454,7 +2454,7 @@ function dossierElectrique() {
   // la page du dossier (même origine) récupère ce contenu : pas de style ni de script en ligne (politique de sécurité)
   window.__ostalDossier = { titre: `${plan.nom} – dossier électrique`, html: pages.join("") };
   const w = window.open("dossier.html", "_blank");
-  if (!w) { window.__ostalDossier = null; message("Le navigateur a bloqué le nouvel onglet : autorise les fenêtres pour Ostal Plan.", 6000); }
+  if (!w) { window.__ostalDossier = null; message("Le navigateur a bloqué le nouvel onglet : autorise les fenêtres pour Bordéo Plan.", 6000); }
 }
 $("#b-dossier").addEventListener("click", dossierElectrique);
 
@@ -2469,7 +2469,7 @@ function dossierPlomberie() {
                             html: (r.points.length || r.evacuations.length ? htmlPlomberie(r, echapper) + htmlPlomberieSchemas(r, echapper) : "")
                                   + (pluie ? htmlPluie(pluie, echapper) : "") };
   const w = window.open("dossier.html", "_blank");
-  if (!w) { window.__ostalDossier = null; message("Le navigateur a bloqué le nouvel onglet : autorise les fenêtres pour Ostal Plan.", 6000); }
+  if (!w) { window.__ostalDossier = null; message("Le navigateur a bloqué le nouvel onglet : autorise les fenêtres pour Bordéo Plan.", 6000); }
 }
 $("#b-plomberie").addEventListener("click", dossierPlomberie);
 
@@ -2477,7 +2477,7 @@ const echapperHtml = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;",
 function ouvrirDossier(titre, html, format = "a4") {
   window.__ostalDossier = { titre, html, format };
   const w = window.open("dossier.html", "_blank");
-  if (!w) { window.__ostalDossier = null; message("Le navigateur a bloqué le nouvel onglet : autorise les fenêtres pour Ostal Plan.", 6000); }
+  if (!w) { window.__ostalDossier = null; message("Le navigateur a bloqué le nouvel onglet : autorise les fenêtres pour Bordéo Plan.", 6000); }
 }
 $("#b-metres").addEventListener("click", () => {
   $("#d-export").close();
@@ -2549,7 +2549,7 @@ async function ouvrirSynchro() {
       const o = document.createElement("option"); o.value = nomFichier; o.textContent = `Nouveau projet : ${nomFichier}`; sel_.appendChild(o);
     }
     sel_.value = plan.lien_tableau && choix.has(plan.lien_tableau) ? plan.lien_tableau : (choix.has(nomFichier) ? nomFichier : nomFichier);
-    if (!d.dossier) $("#synchro-apercu").textContent = "Ostal Tableau introuvable à côté d'Ostal Plan (…\\ostal-tableau\\projets).";
+    if (!d.dossier) $("#synchro-apercu").textContent = "Bordéo Tableau introuvable à côté de Bordéo Plan (…\\ostal-tableau\\projets).";
   } catch (err) { $("#synchro-apercu").textContent = err.message; }
   $("#d-synchro").showModal();
 }
@@ -2561,8 +2561,8 @@ async function apercuSynchro() {
     const r = await api("/api/synchro/apercu", { plan, tableau: $("#synchro-projet").value, priorite: priorite() });
     z.innerHTML = "";
     const p = document.createElement("p");
-    p.textContent = (r.tableau_existe ? "" : "Le projet sera créé dans Ostal Tableau. ") +
-      `${r.vers_tableau} changement(s) vers Ostal Tableau, ${r.vers_plan} vers le plan, ${r.conflits} conflit(s).` +
+    p.textContent = (r.tableau_existe ? "" : "Le projet sera créé dans Bordéo Tableau. ") +
+      `${r.vers_tableau} changement(s) vers Bordéo Tableau, ${r.vers_plan} vers le plan, ${r.conflits} conflit(s).` +
       (plan.symboles.some((s) => s.genre === "tableau") ? "" : " Astuce : pose le symbole « Tableau électrique » pour calculer les longueurs de câble.");
     z.appendChild(p);
     const lg = r.longueurs || [];
@@ -2587,7 +2587,7 @@ async function apercuSynchro() {
     if (r.changements.length) {
       const t = document.createElement("table");
       const th = t.insertRow();
-      ["Pièce", "Élément", "Plan", "Ostal Tableau", "Résultat", ""].forEach((x) => { const c = document.createElement("th"); c.textContent = x; th.appendChild(c); });
+      ["Pièce", "Élément", "Plan", "Bordéo Tableau", "Résultat", ""].forEach((x) => { const c = document.createElement("th"); c.textContent = x; th.appendChild(c); });
       for (const c of r.changements) {
         const tr = t.insertRow();
         tr.insertCell().textContent = c.piece || "—";
@@ -2596,7 +2596,7 @@ async function apercuSynchro() {
         tr.insertCell().textContent = c.T;
         tr.insertCell().textContent = c.final;
         const s = tr.insertCell();
-        s.textContent = c.sens === "conflit" ? "désaccord" : c.final !== c.T ? "→ Ostal Tableau" : "→ plan";
+        s.textContent = c.sens === "conflit" ? "désaccord" : c.final !== c.T ? "→ Bordéo Tableau" : "→ plan";
         s.className = c.sens === "conflit" ? "sens-conflit" : c.final !== c.T ? "sens-tableau" : "sens-plan";
       }
       z.appendChild(t);
@@ -2614,8 +2614,8 @@ async function appliquerSynchro() {
     $("#d-synchro").close();
     rendre();
     const n = plan.symboles.filter((s) => s.a_placer).length;
-    message(`Échange fait avec Ostal Tableau (« ${r.tableau} »). ${n ? n + " symbole(s) orange à placer. " : ""}` +
-            "Dans Ostal Tableau, rouvre le projet pour voir les changements." + alerteCopie(r), 12000);
+    message(`Échange fait avec Bordéo Tableau (« ${r.tableau} »). ${n ? n + " symbole(s) orange à placer. " : ""}` +
+            "Dans Bordéo Tableau, rouvre le projet pour voir les changements." + alerteCopie(r), 12000);
   } catch (err) { $("#synchro-apercu").textContent = err.message; }
 }
 

@@ -1,12 +1,12 @@
-<p align="center"><img src="ostal_plan/page/icone.svg" width="96" height="96" alt="Icône Ostal Plan"></p>
+<p align="center"><img src="ostal_plan/page/icone.svg" width="96" height="96" alt="Icône Bordéo Plan"></p>
 
-# Ostal Plan (version 0.36.2)
+# Bordéo Plan (version 0.37.0)
 
-Le plan de la maison, en 2D et en 3D, relié à **Ostal Tableau** dans les deux sens. Tout reste sur ce PC
+Le plan de la maison, en 2D et en 3D, relié à **Bordéo Tableau** dans les deux sens. Tout reste sur ce PC
 (serveur local `http://localhost:5260`, aucune donnée en ligne).
 
 
-> ⚠️ **Avertissement** : Ostal est une aide pour préparer un projet de maison et d'installation électrique.
+> ⚠️ **Avertissement** : Bordéo est une aide pour préparer un projet de maison et d'installation électrique.
 > Il ne remplace ni un électricien, ni la norme NF C 15-100, ni l'attestation Consuel. Faites vérifier les résultats
 > par un professionnel avant tous travaux. Logiciel fourni « tel quel », sans garantie.
 
@@ -19,7 +19,7 @@ Le plan de la maison, en 2D et en 3D, relié à **Ostal Tableau** dans les deux 
    powershell -ExecutionPolicy Bypass -File .\installer.ps1
    ```
 3. Double-clic sur `lancer.bat` (sans fenêtre noire, le navigateur s'ouvre) ; `arreter.bat` pour arrêter.
-   Avec le correctif du portail, la tuile « Ostal Plan » fait la même chose.
+   Avec le correctif du portail, la tuile « Bordéo Plan » fait la même chose.
 
 Python 3.11 ou plus, sans aucune bibliothèque à installer.
 
@@ -105,27 +105,27 @@ Python 3.11 ou plus, sans aucune bibliothèque à installer.
 - **Toit** en 3D : deux pentes, quatre pentes ou plat, pente réglable ; portes en 3D (vantail entrouvert).
 - Options de la vue 3D : toit, tous les niveaux ou seulement jusqu'au niveau affiché, meubles, prises et lumières.
 
-## Lien avec Ostal Tableau (bouton « ⚡ Synchroniser avec Tableau »)
+## Lien avec Bordéo Tableau (bouton « ⚡ Synchroniser avec Tableau »)
 
 Fusion à trois voies, à partir de la dernière synchronisation :
 
-- ce qui a changé **sur le plan** part dans Ostal Tableau (lignes d'appareils par pièce et par circuit, prises
+- ce qui a changé **sur le plan** part dans Bordéo Tableau (lignes d'appareils par pièce et par circuit, prises
   réseau, pièces avec type et surface, **longueurs de câble estimées** depuis le symbole « Tableau électrique ») ;
-- ce qui a changé **dans Ostal Tableau** revient sur le plan : symboles **orange « à placer »** au centre de la pièce
+- ce qui a changé **dans Bordéo Tableau** revient sur le plan : symboles **orange « à placer »** au centre de la pièce
   (ou à gauche du plan si la pièce n'est pas encore dessinée), ou symboles retirés ;
 - ce qui a changé **des deux côtés** est un conflit : tu choisis qui a raison ;
-- les appareils qu'Ostal Plan ne connaît pas (« Autre appareil »…) et les réglages d'Ostal Tableau (puissance,
+- les appareils que Bordéo Plan ne connaît pas (« Autre appareil »…) et les réglages de Bordéo Tableau (puissance,
   tableau divisionnaire) sont conservés.
 
-Le champ **Circuit** d'un symbole correspond à la colonne Circuit d'Ostal Tableau. Avant chaque échange, l'ancien
-projet d'Ostal Tableau est copié dans `ostal-tableau\projets\_avant_synchro`. Dans Ostal Tableau, rouvrir le projet
+Le champ **Circuit** d'un symbole correspond à la colonne Circuit de Bordéo Tableau. Avant chaque échange, l'ancien
+projet de Bordéo Tableau est copié dans `ostal-tableau\projets\_avant_synchro`. Dans Bordéo Tableau, rouvrir le projet
 (Ouvrir) pour voir les changements.
 
 ## Données
 
 - Plans : `donnees\plans\*.json` ; copie datée à chaque enregistrement (30 gardées) dans
   `<dossier>\Ostal-Plan` si la variable `OSTAL_SAUVEGARDE_DISQUE` indique un dossier de sauvegarde.
-- Projets d'Ostal Tableau : `..\ostal-tableau\projets` (ou variable `OSTAL_TABLEAU_PROJETS`).
+- Projets de Bordéo Tableau : `..\ostal-tableau\projets` (ou variable `OSTAL_TABLEAU_PROJETS`).
 
 ## Sécurité
 
@@ -137,6 +137,10 @@ ou venant d'une autre page web. Content-Security-Policy stricte (aucun script ni
 `.venv\Scripts\python -m pip install pytest` (une seule fois), puis `.venv\Scripts\python -m pytest tests`
 
 `unittest discover` ne suffit pas : il oublie, sans le dire, les tests écrits en simples fonctions.
+
+## Nouveautés 0.37.0 : Ostal devient Bordéo
+
+- Le logiciel et toute la famille s'appellent maintenant **Bordéo**. Les plans, les projets et leurs dossiers ne changent pas.
 
 ## Nouveautés 0.36.2 : la surface sur la même ligne
 
@@ -607,6 +611,6 @@ ou venant d'une autre page web. Content-Security-Policy stricte (aucun script ni
 
 ## Licence
 
-Ostal est distribué sous la licence **PolyForm Noncommercial 1.0.0** (fichier `LICENSE`) : vous pouvez l'utiliser,
+Bordéo est distribué sous la licence **PolyForm Noncommercial 1.0.0** (fichier `LICENSE`) : vous pouvez l'utiliser,
 le modifier et le partager gratuitement pour un usage **non commercial**. Toute utilisation commerciale demande
 l'accord de l'auteur. Les bibliothèques fournies gardent leur propre licence (par exemple three.js, sous licence MIT).

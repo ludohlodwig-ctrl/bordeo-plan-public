@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ostal Plan</title>
+<title>Bordéo Plan</title>
 <link rel="icon" type="image/svg+xml" href="icone.svg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone-192.png">
@@ -13,7 +13,7 @@
 <body>
 <header id="entete">
   <img src="icone.svg" alt="" class="logo">
-  <strong>Ostal Plan</strong>
+  <strong>Bordéo Plan</strong>
   <input id="nom-plan" type="text" value="Ma maison" aria-label="Nom du plan" title="Nom du plan">
   <span class="sep"></span>
   <button id="b-nouveau" title="Nouveau plan">Nouveau</button>
@@ -24,7 +24,7 @@
   <button id="b-retablir" title="Rétablir (Ctrl+Y)">↷</button>
   <span class="sep"></span>
   <button id="b-vue" title="Basculer entre le plan 2D et la vue 3D">🧊 Vue 3D</button>
-  <button id="b-synchro" title="Envoyer les changements du plan à Ostal Tableau (et reprendre les siens) : aperçu, puis « Synchroniser »">⚡ Synchroniser avec Tableau</button>
+  <button id="b-synchro" title="Envoyer les changements du plan à Bordéo Tableau (et reprendre les siens) : aperçu, puis « Synchroniser »">⚡ Synchroniser avec Tableau</button>
   <button id="b-export" title="Exporter le plan">⬇ Exporter</button>
   <button id="b-aide" title="Aide">?</button>
 </header>
@@ -231,16 +231,16 @@
 </dialog>
 
 <dialog id="d-synchro">
-  <h2>Échanger avec Ostal Tableau</h2>
+  <h2>Échanger avec Bordéo Tableau</h2>
   <p class="aide">Le plan envoie les pièces (type, surface), les prises, lumières, appareils et prises réseau, avec des
-    longueurs de câble estimées depuis le symbole « Tableau électrique ». Ce qui a été ajouté dans Ostal Tableau revient sur
-    le plan, en orange, « à placer ». Une copie du projet d'Ostal Tableau est gardée avant chaque échange.</p>
-  <label>Projet d'Ostal Tableau
+    longueurs de câble estimées depuis le symbole « Tableau électrique ». Ce qui a été ajouté dans Bordéo Tableau revient sur
+    le plan, en orange, « à placer ». Une copie du projet de Bordéo Tableau est gardée avant chaque échange.</p>
+  <label>Projet de Bordéo Tableau
     <select id="synchro-projet"></select></label>
   <fieldset>
     <legend>En cas de désaccord (modifié des deux côtés)</legend>
     <label class="case"><input type="radio" name="priorite" value="plan" checked> Le plan a raison</label>
-    <label class="case"><input type="radio" name="priorite" value="tableau"> Ostal Tableau a raison</label>
+    <label class="case"><input type="radio" name="priorite" value="tableau"> Bordéo Tableau a raison</label>
   </fieldset>
   <div id="synchro-apercu"></div>
   <div class="boutons">
@@ -344,11 +344,11 @@
     <li><b>Fond de plan</b> : importer la photo ou le scan, « Mettre à l'échelle » en cliquant deux points dont tu connais la
       distance, puis décalquer les pièces par-dessus.</li>
     <li><b>Plan DXF</b> (AutoCAD, LibreCAD, plan d'architecte) : dans « Fond de plan », choisis le fichier .dxf. Il est posé directement à la bonne échelle ; décoche les calques qui gênent (cotes, hachures, mobilier), puis clique « 🧱 Transformer les traits en murs et pièces » : les murs dessinés en double trait deviennent de vrais murs, avec leur épaisseur, les pièces qu'ils ferment sont créées (avec le nom écrit dedans : SÉJOUR, CH. 1…) et les trous des murs deviennent des portes ou des baies. Un .dwg doit d'abord être enregistré en DXF depuis le logiciel de dessin.</li>
-    <li><b>Plan PDF</b> (plan de permis, plan d'architecte) : dans « Fond de plan », choisis le fichier .pdf. Il est posé à l'échelle écrite sur le plan (1/100, 1/50…) quand Ostal Plan la trouve, sinon à 1/100 : corrige « Échelle du plan » si besoin, puis vérifie une cote avec l'outil Mesure. Choisis la page s'il y en a plusieurs. Si le PDF est dessiné en traits (export d'un logiciel d'architecte, pas un scan), « 🧱 Transformer les traits en murs et pièces » fonctionne aussi.</li>
+    <li><b>Plan PDF</b> (plan de permis, plan d'architecte) : dans « Fond de plan », choisis le fichier .pdf. Il est posé à l'échelle écrite sur le plan (1/100, 1/50…) quand Bordéo Plan la trouve, sinon à 1/100 : corrige « Échelle du plan » si besoin, puis vérifie une cote avec l'outil Mesure. Choisis la page s'il y en a plusieurs. Si le PDF est dessiné en traits (export d'un logiciel d'architecte, pas un scan), « 🧱 Transformer les traits en murs et pièces » fonctionne aussi.</li>
     <li><b>Niveaux</b> : barre au-dessus du plan ; « ➕ Étage » ou « ➕ Sous-sol », puis dessiner sur ce niveau. Le niveau
       du dessous apparaît en transparence pour superposer les murs. L'<b>escalier</b> et la <b>trappe de combles</b> sont dans les repères : la trappe se pose au plafond du niveau où elle s'ouvre, et son arrivée s'affiche en pointillés au niveau du dessus.</li>
     <li><b>Câble</b> : tracer le chemin d'un circuit depuis le tableau (clic à chaque coude, double-clic sur l'appareil pour
-      finir). La longueur mesurée (montée et descente comprises) remplace l'estimation dans Ostal Tableau.</li>
+      finir). La longueur mesurée (montée et descente comprises) remplace l'estimation dans Bordéo Tableau.</li>
     <li><b>Interrupteur</b> : le sélectionner puis « Relier des lumières » et cliquer les lumières qu'il commande
       (deux interrupteurs sur la même lumière = va-et-vient).</li>
     <li><b>Zonage jour/nuit</b> : Réglages → Plan et affichage. Chaque pièce est classée d'après son type ; « Zone », dans ses
@@ -356,8 +356,8 @@
       en A4 ou en A3 (mieux pour un grand plan ou un bâtiment séparé).</li>
     <li><b>Plan noir et blanc</b> : dans « Exporter », en PDF ou SVG, sans prises, câbles ni cotes, à une échelle ronde (1/50, 1/100…).</li>
     <li><b>Meubles</b> : choisir puis cliquer ; touche R pour tourner de 90°, dimensions à droite.</li>
-    <li><b>Ostal Tableau</b> : place le symbole « Tableau électrique » pour obtenir des longueurs de câble ; le champ
-      « Circuit » d'un symbole correspond à la colonne Circuit d'Ostal Tableau (même nom = même disjoncteur).</li>
+    <li><b>Bordéo Tableau</b> : place le symbole « Tableau électrique » pour obtenir des longueurs de câble ; le champ
+      « Circuit » d'un symbole correspond à la colonne Circuit de Bordéo Tableau (même nom = même disjoncteur).</li>
   </ul>
   <form method="dialog"><button>Fermer</button></form>
 </dialog>

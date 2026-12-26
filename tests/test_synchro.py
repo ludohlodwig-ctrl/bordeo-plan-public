@@ -104,7 +104,7 @@ class Synchro(unittest.TestCase):
     def test_noms_identiques_a_ostal_tableau(self):
         regles = Path(__file__).resolve().parents[2] / "ostal-tableau" / "tableau" / "regles.json"
         if not regles.exists():
-            self.skipTest("Ostal Tableau absent")
+            self.skipTest("Bordéo Tableau absent")
         noms = {v["nom"] for v in json.loads(regles.read_text(encoding="utf-8"))["appareils"].values()}
         for c in synchro.CATALOGUE:
             if c.get("appareil"):

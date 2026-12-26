@@ -1,10 +1,10 @@
-﻿# Ostal Plan - installation sous Windows
+﻿# Bordéo Plan - installation sous Windows
 # Lancer depuis le dossier du projet :
 #   powershell -ExecutionPolicy Bypass -File .\installer.ps1
 
 $ErrorActionPreference = "Stop"
 Set-Location -Path $PSScriptRoot
-Write-Host "=== Ostal Plan : installation ===" -ForegroundColor Cyan
+Write-Host "=== Bordéo Plan : installation ===" -ForegroundColor Cyan
 
 $py = Get-Command py -ErrorAction SilentlyContinue
 if ($py) { $python = "py" } else {

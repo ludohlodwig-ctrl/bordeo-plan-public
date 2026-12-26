@@ -68,15 +68,15 @@ def _lire_pid() -> dict:
 def demarrer(port: int) -> int:
     infos = _lire_pid()
     if en_marche(port):
-        print(f"Ostal Plan est déjà en marche sur le port {port}.")
+        print(f"Bordéo Plan est déjà en marche sur le port {port}.")
         return 0
     processus = _lancer([sys.executable, "-m", "ostal_plan.serveur", "--port", str(port)])
     infos.update(pid=processus.pid, port=port)
     FICHIER_PID.write_text(json.dumps(infos), encoding="utf-8")
     if not _attendre(lambda: en_marche(port) or processus.poll() is not None, DELAI_DEMARRAGE) or not en_marche(port):
-        print(f"Ostal Plan n'a pas démarré (voir {JOURNAL}).", file=sys.stderr)
+        print(f"Bordéo Plan n'a pas démarré (voir {JOURNAL}).", file=sys.stderr)
         return 1
-    print(f"Ostal Plan démarré sur http://localhost:{port}")
+    print(f"Bordéo Plan démarré sur http://localhost:{port}")
     return 0
 
 
@@ -145,17 +145,17 @@ def arreter(port: int) -> int:
     ok = _arreter_un(pid, port)
     FICHIER_PID.unlink(missing_ok=True)
     if ok:
-        print("Ostal Plan est arrêté.")
+        print("Bordéo Plan est arrêté.")
         return 0
-    print(f"Le port {port} répond encore : Ostal Plan n'a pas pu être arrêté.", file=sys.stderr)
+    print(f"Le port {port} répond encore : Bordéo Plan n'a pas pu être arrêté.", file=sys.stderr)
     return 1
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(prog="ostal_plan.lanceur", description="Démarre ou arrête Ostal Plan.")
+    p = argparse.ArgumentParser(prog="ostal_plan.lanceur", description="Démarre ou arrête Bordéo Plan.")
     p.add_argument("--port", type=int, default=int(os.environ.get("PORT", PORT_DEFAUT)))
     p.add_argument("--no-browser", action="store_true", help="ne pas ouvrir le navigateur")
-    p.add_argument("--stop", action="store_true", help="arrêter Ostal Plan")
+    p.add_argument("--stop", action="store_true", help="arrêter Bordéo Plan")
     a = p.parse_args(argv)
     if a.stop:
         return arreter(a.port)

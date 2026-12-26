@@ -152,8 +152,8 @@ class Gestionnaire(BaseHTTPRequestHandler):
     def _synchro(self, appliquer: bool, corps: dict) -> None:
         d = config.dossier_projets_tableau()
         if d is None:
-            return self._json(400, {"erreur": "Dossier des projets d'Ostal Tableau introuvable "
-                                              "(attendu à côté d'Ostal Plan : …\\ostal-tableau\\projets)."})
+            return self._json(400, {"erreur": "Dossier des projets de Bordéo Tableau introuvable "
+                                              "(attendu à côté de Bordéo Plan : …\\ostal-tableau\\projets)."})
         plan = stockage.valider(corps.get("plan") or {})          # met aussi à niveau les plans sans étages
         ident = stockage.nom_fichier(corps.get("tableau") or plan["nom"])
         priorite = "tableau" if corps.get("priorite") == "tableau" else "plan"

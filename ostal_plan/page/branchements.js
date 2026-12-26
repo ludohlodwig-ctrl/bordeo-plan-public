@@ -189,7 +189,7 @@ export const SPECIAUX = {
   radiateur: { nom: "Radiateur électrique", calibre: 20, section: 2.5, ...SORTIE("(boîtier de raccordement)"), pilote: true,
                notes: ["Fil pilote (noir ou gris) depuis le programmateur du tableau, jamais relié au neutre."] },
   pac: { nom: "Pompe à chaleur", calibre: null, section: null, borne: "Bornier de l'unité extérieure", bornes: ["L", "N", "⏚"], inter: "Interrupteur-sectionneur extérieur",
-         notes: ["Calibre et section : selon la puissance, voir Ostal Tableau.", "Câble U1000 R2V ; liaison avec l'unité intérieure selon la notice."] },
+         notes: ["Calibre et section : selon la puissance, voir Bordéo Tableau.", "Câble U1000 R2V ; liaison avec l'unité intérieure selon la notice."] },
   portail: { nom: "Portail motorisé", calibre: 16, section: 2.5, borne: "Boîtier du moteur", bornes: ["L", "N", "⏚"],
              notes: ["Câble U1000 R2V enterré à 50 cm dans une gaine rouge, grillage avertisseur rouge au-dessus."] },
   ascenseur: { nom: "Ascenseur", calibre: 20, section: 2.5, ...SORTIE("vers l'armoire de commande"), notes: ["Branchement final par l'installateur de l'ascenseur."] },
@@ -262,5 +262,5 @@ export function htmlSpeciaux(liste, echapper) {
     ${c.spec.notes.length ? `<ul>${c.spec.notes.map((n) => `<li>${echapper(n)}</li>`).join("")}</ul>` : ""}</div>`).join("");
   return `<section class="montage"><h1>Circuits spécialisés</h1>
     <p class="info">Un circuit par appareil, du disjoncteur du tableau à l'appareil. Calibres et sections courants : la valeur qui fait foi est
-    celle d'Ostal Tableau (longueur, chute de tension). Couper le disjoncteur avant de brancher.</p>${blocs}</section>`;
+    celle de Bordéo Tableau (longueur, chute de tension). Couper le disjoncteur avant de brancher.</p>${blocs}</section>`;
 }

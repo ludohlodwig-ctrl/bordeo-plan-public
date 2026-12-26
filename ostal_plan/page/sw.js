@@ -1,7 +1,7 @@
 // Ostal Plan installé sur le téléphone : les fichiers de la page (jamais les plans) gardés pour s'ouvrir vite.
 // Toujours le réseau d'abord ; la copie ne sert que si le PC ne répond pas. Les données (/api/) ne sont jamais gardées.
 "use strict";
-const CACHE = "ostal-plan-page-v1";
+const CACHE = "ostal-plan-page-v2";
 self.addEventListener("install", (e) => { self.skipWaiting(); });
 self.addEventListener("activate", (e) => e.waitUntil((async () => {
   for (const nom of await caches.keys()) if (nom !== CACHE) await caches.delete(nom);
